@@ -1,24 +1,33 @@
-import express from "express";
-import mongoose from "mongoose";
-import cors from "cors";
-import productRoutes from "./routes/products.js";
+// Import required packages
+const express = require("express");
+const cors = require("cors");
 
+// Create the Express app
 const app = express();
-app.use(cors());
-app.use(express.json());
 
-// Routes
-app.use("/api/products", productRoutes);
+// Middleware
+app.use(cors()); // allows frontend requests
+app.use(express.json()); // parse incoming JSON
 
-// ✅ MongoDB Connection
-mongoose
-  .connect("mongodb+srv://parth:parth123@perfect.46qeocz.mongodb.net/?appName=Perfect", {
-    // these options are optional but fine to include
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => console.log("❌ MongoDB error:", err));
+// Root route
+app.get("/", (req, res) => {
+  res.send("✅ Backend is running successfully!");
+});
 
-const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+// Example API route
+app.get("/api/products", (req, res) => {
+  const products = [
+    { id: 1, name: "Product A" },
+    { id: 2, name: "Product B" },
+  ];
+  res.json(products);
+});
+
+// Dynamic Port (important for Render)
+const PORT = process.env.PORT || 5000;
+
+// Start the server
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
+
