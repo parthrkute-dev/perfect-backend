@@ -1,33 +1,28 @@
-// Import required packages
 const express = require("express");
-const cors = require("cors");
+const bodyParser = require("body-parser");
+const path = require("path");
+const productRoutes = require("./routes/routes");
 
-// Create the Express app
 const app = express();
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 
-// Middleware
-app.use(cors()); // allows frontend requests
-app.use(express.json()); // parse incoming JSON
+// Serve static files
+app.use(express.static(path.join(__dirname, "public")));
 
-// Root route
+// Homepage route
 app.get("/", (req, res) => {
-  res.send("✅ Backend is running successfully!");
+  res.sendFile(path.join(__dirname, "/public/index.html"));
 });
 
-// Example API route
-app.get("/api/products", (req, res) => {
-  const products = [
-    { id: 1, name: "Product A" },
-    { id: 2, name: "Product B" },
-  ];
-  res.json(products);
-});
+// API routes
+app.use("/api", productRoutes);
 
-// Dynamic Port (important for Render)
-const PORT = process.env.PORT || 5000;
-
-// Start the server
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
+
+
+
 

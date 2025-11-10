@@ -1,35 +1,9 @@
-import mongoose from "mongoose";
+const products = [
+  { id: 1, name: "Laptop", category: "Electronics", price: 59999 },
+  { id: 2, name: "Rice 5kg", category: "Grocery", price: 450 },
+  { id: 3, name: "Chips Pack", category: "Snacks", price: 20 }
+];
 
-// Define the structure (schema) for your products
-const productSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-    trim: true,
-  },
-  category: {
-    type: String,
-    required: true,
-  },
-  price: {
-    type: Number,
-    required: true,
-  },
-  discount: {
-    type: Number,
-    default: 0,
-  },
-  image: {
-    type: String, // store image URL or filename
-  },
-  description: {
-    type: String,
-    default: "",
-  },
-});
+module.exports = products;
 
-// Create model from schema
-const Product = mongoose.model("Product", productSchema);
-
-export default Product;
 
